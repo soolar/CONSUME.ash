@@ -152,6 +152,8 @@ int daily_limit(item it)
 				}
 			}
 			return 0;
+		case $item[chicken vapor]:
+			return get_property("_chickenVaporUsed").to_boolean() ? 0 : 1;
 		// TODO: MOOOOOOOOOOOOOORE
 		default: return -1;
 	}
