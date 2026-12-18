@@ -729,6 +729,19 @@ void handle_special_items(Diet d, OrganSpace space, OrganSpace max)
 			d.add_action(rollerCoaster.to_action(d));
 		}
 	}
+
+	if(d.within_limit($item[chicken vapor]))
+	{
+		int chickenVaporPrice = $item[chicken vapor].item_price();
+		int chickenVaporValue = 5 * ADV_VALUE - chickenVaporPrice;
+		if(chickenVaporValue > 0)
+		{
+			DietAction useChickenVapor;
+			useChickenVapor.it = $item[chicken vapor];
+			useChickenVapor.organ = ORGAN_NONE;
+			d.add_action(useChickenVapor);
+		}
+	}
 }
 
 void handle_organ_cleanings(Diet d, Consumable c, OrganSpace space, OrganSpace max)
